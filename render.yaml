@@ -1,0 +1,25 @@
+# Render Blueprint for EDU-SCAN AI
+# Static site: no build step, no server, no environment variables.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: edu-scan-ai
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /index.html
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /js/*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /*.css
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
