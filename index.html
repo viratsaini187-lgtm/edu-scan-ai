@@ -23,8 +23,10 @@
   } catch (e) {}
 })();
 </script>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles-v3.css">
+<link rel="stylesheet" href="styles-v4.css">
 </head>
 <body>
 
@@ -41,6 +43,7 @@
 </div>
 
 <header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay"><i></i><i></i><i></i></button>
   <div class="brand" data-goto="home" style="cursor:pointer">
     <div class="logo" aria-hidden="true"><span class="radar"></span>◎</div>
     <div class="brand-text">
@@ -75,198 +78,302 @@
   <!-- ===================== HOME ===================== -->
   <section class="view active" id="view-home">
 
-    <div class="hero" id="hero" data-chapter="Overview">
-      <div class="hero-copy">
-        <div class="pill"><span class="dot"></span> Cognitive X-Ray · Physics, Math &amp; Chemistry · 100% offline</div>
-        <h1>
-          <span class="hero-line">Same wrong answer.</span>
-          <span class="hero-line grad">Different broken step.</span>
-        </h1>
-        <p class="lead">
-          Grades only tell you <em>what</em> was marked wrong. <strong>EDU-SCAN AI</strong> traces <em>where</em> reasoning diverged,
-          ranks the likely misconceptions with confidence &amp; evidence, and an <strong>offline AI director</strong> runs the entire recovery loop —
-          mind-trace replay, notes, games, focus sprints and adaptive drills.
-        </p>
-        <div class="hero-actions">
-          <button class="btn primary" id="btnGuidedLoop">⚡ Fix my weakest link</button>
-          <button class="btn ghost" data-goto="test">Open Test Hub</button>
-          <button class="btn ghost" data-goto="copilot">🤖 Command Center</button>
-        </div>
-        <p class="honesty">⚖️ Probabilistic &amp; honest: every diagnosis is shown as an <strong>inferred possibility</strong> alongside an alternative explanation.</p>
-        <div class="hero-chips" aria-label="Highlights">
-          <span class="h-chip">🧠 Mind-Trace Replay</span>
-          <span class="h-chip">📡 AI Director</span>
-          <span class="h-chip">🎮 11 Brain Games</span>
-          <span class="h-chip">🔐 Local Profiles</span>
-          <span class="h-chip">⏱ Focus Sprints</span>
-        </div>
-      </div>
+    <!-- 1 · PINNED WALK-IN HERO (scroll carries the camera from the street to the chair) -->
+    <div class="walk" id="walk">
+      <div class="walk-stage" id="walkStage">
 
-      <div class="hero-visual">
-        <div class="hero-hud" id="heroHud" aria-hidden="true">
-          <span class="hud-ring r1"></span><span class="hud-ring r2"></span><span class="hud-ring r3"></span>
-          <span class="hud-core"></span>
-        </div>
-        <div class="hero-demo card" id="heroDemoCard" data-scroll-float="12">
-          <div class="card-title">◎ Live Cognitive X-Ray <span class="hint">click or type any answer</span></div>
-          <div class="demo-q">
-            <div class="q-label">Live Equation Probe</div>
-            <div class="q-text">If <code>2x + 5 = 15</code>, find <code>x</code>.</div>
-            <div class="ans-row" id="heroAnsRow"></div>
-            <div class="hero-custom">
-              <input type="text" id="heroCustomIn" placeholder="Try any custom answer (e.g. 20, -5, 4)…" autocomplete="off">
-              <button type="button" class="btn ghost small" id="heroCustomBtn">Scan ▸</button>
+        <div class="scene" id="walkScene" aria-hidden="true">
+          <div class="world" id="walkWorld">
+
+            <!-- street at night -->
+            <div class="sc sc-street">
+              <div class="st-sky"></div>
+              <div class="st-moon"></div>
+              <div class="st-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="st-bldgs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="st-haze"></div>
             </div>
-            <div class="scanbar"><span></span></div>
+
+            <!-- the shopfront: brass-framed glass doors, lit interior, pole, tree, bench -->
+            <div class="sc sc-facade">
+              <div class="fc-wall"></div>
+              <div class="fc-cornice"></div>
+              <div class="fc-upper"><i></i><i></i><i></i></div>
+              <div class="fc-sign">EDU-SCAN <b>AI</b></div>
+              <div class="fc-tag">COGNITIVE X-RAY · PHYSICS · MATHS · CHEMISTRY</div>
+              <div class="fc-window l"><i></i></div>
+              <div class="fc-window r"><i></i></div>
+              <div class="fc-lamp l"><span></span></div>
+              <div class="fc-lamp r"><span></span></div>
+
+              <div class="fc-doorway">
+                <div class="fc-interior">
+                  <div class="fi-ceil"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="fi-floor"></div>
+                  <div class="fi-lamps"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  <div class="fi-desks"><i></i><i></i><i></i></div>
+                  <div class="fi-chair"></div>
+                  <div class="fi-warm"></div>
+                </div>
+                <div class="fc-door l"><i></i></div>
+                <div class="fc-door r"><i></i></div>
+                <div class="fc-mullion"></div>
+                <div class="fc-frame"></div>
+              </div>
+              <div class="fc-step"></div>
+
+              <div class="fc-pole"><i class="pole-body"></i><i class="pole-cap t"></i><i class="pole-cap b"></i></div>
+              <div class="fc-plant"><i class="pl-1"></i><i class="pl-2"></i><i class="pl-3"></i><i class="pl-4"></i><i class="pl-pot"></i></div>
+              <div class="fc-bench"><i></i></div>
+              <div class="fc-pave"></div>
+              <div class="fc-reflect"></div>
+              <div class="fc-warmth"></div>
+            </div>
+
+            <!-- the corridor through the doors -->
+            <div class="sc sc-room">
+              <div class="rm-back"></div>
+              <div class="rm-ceil"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="rm-wall l"><i></i><i></i><i></i></div>
+              <div class="rm-wall r"><i></i><i></i><i></i></div>
+              <div class="rm-floor"></div>
+              <div class="rm-desks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="rm-end"></div>
+              <div class="rm-haze"></div>
+            </div>
+
+            <!-- the chair: AI Director + student + X-ray screen -->
+            <div class="sc sc-chair">
+              <div class="ch-wall"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ch-panel-glow"></div>
+              <div class="ch-screen">
+                <div class="chs-bar"><span>COGNITIVE X-RAY</span><em>LIVE</em></div>
+                <div class="chs-eq">2x + 5 = 15  →  x = <b>10?</b></div>
+                <div class="chs-radar"><i></i><i></i><i></i></div>
+                <div class="chs-row"><span>ALG_ISO_VAR</span><b>72%</b></div>
+                <div class="chs-row dim"><span>ARITH_SLIP</span><b>14%</b></div>
+                <div class="chs-scan"></div>
+              </div>
+              <div class="ch-lamp"><span></span></div>
+              <div class="ch-director"><i class="d-head"></i><i class="d-body"></i><i class="d-arm"></i><i class="d-pointer"></i></div>
+              <div class="ch-chair"><i class="c-rest"></i><i class="c-seat"></i><i class="c-arm"></i><i class="c-base"></i></div>
+              <div class="ch-student"><i class="s-head"></i><i class="s-cape"></i></div>
+              <div class="ch-stand"></div>
+              <div class="ch-floor"></div>
+              <div class="ch-steam"><i></i><i></i><i></i><i></i></div>
+              <div class="ch-warmth"></div>
+            </div>
+
           </div>
-          <ul class="mini-diag" id="heroMiniDiag"></ul>
-          <div class="hero-trace" id="heroMiniTrace"></div>
-          <div class="disclaimer-mini">Inferred possibility, not a confirmed explanation.</div>
+          <div class="sc-vignette"></div>
+          <div class="sc-grain"></div>
         </div>
+
+        <!-- opening overlay copy -->
+        <div class="walk-intro" id="walkIntro">
+          <span class="walk-pill"><i></i> Cognitive X-Ray · Physics · Maths · Chemistry · 100% offline</span>
+          <h1 class="walk-h1">Same wrong answer.<br><span>Different broken step.</span></h1>
+          <p class="walk-sub">Grades tell you <em>what</em> was marked wrong. EDU-SCAN AI traces <em>where</em> reasoning diverged.</p>
+        </div>
+
+        <!-- scroll cue -->
+        <div class="walk-cue" id="walkCue" aria-hidden="true">
+          <span>Scroll to step inside</span>
+          <svg class="chev" viewBox="0 0 28 14" width="28" height="14"><path d="M1 1 L14 13 L27 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- payoff at the chair -->
+        <div class="walk-payoff" id="walkPayoff">
+          <p class="payoff-line">Your X-ray is ready.</p>
+          <div class="payoff-btns">
+            <button type="button" class="cbtn brass" id="btnGuidedLoop">⚡ Fix my weakest link</button>
+            <button type="button" class="cbtn ghost" data-goto="test">Open Test Hub</button>
+            <button type="button" class="cbtn ghost" data-goto="copilot">Ask the AI</button>
+          </div>
+        </div>
+
+        <div class="walk-meter" aria-hidden="true"><span id="walkMeterFill"></span></div>
       </div>
     </div>
 
-    <!-- AI COMMAND DECK -->
-    <section class="ai-deck" id="sec-deck" data-chapter="AI Deck" aria-label="AI Command Deck">
-      <div class="deck-main">
-        <div class="deck-kicker"><span class="dot live"></span> AI Director <span class="deck-mode">offline · rules engine</span></div>
-        <h2 id="deckGreet">Welcome back.</h2>
-        <p class="deck-brief" id="deckBrief">Reading your attempt history…</p>
-        <div class="deck-actions">
-          <button class="btn primary" id="deckNext">▶ Start</button>
-          <button class="btn ghost small" id="deckNotes">📝 Smart notes</button>
-          <button class="btn ghost small" id="deckPlan">🗓️ Plan my week</button>
-          <button class="btn ghost small" id="deckAuto">🤖 Let AI run my session</button>
-          <button class="btn ghost small" data-goto="copilot">💬 Talk to AI</button>
-        </div>
-      </div>
-      <div class="deck-side">
-        <div class="deck-ring" id="deckRing" style="--p:0%">
-          <div class="deck-ring-in"><b id="deckRingVal">0%</b><small>daily goal</small></div>
-        </div>
-        <div class="deck-stats">
-          <div class="stat-tile"><span class="s-ic">🔥</span><b id="deckStreak">0</b><small>day streak</small></div>
-          <div class="stat-tile"><span class="s-ic">⚡</span><b id="deckXp">0</b><small>XP today</small></div>
-          <div class="stat-tile"><span class="s-ic">🎯</span><b id="deckAcc">0%</b><small>accuracy</small></div>
-          <div class="stat-tile"><span class="s-ic">⏱️</span><b id="deckFocus">0m</b><small>focused today</small></div>
-        </div>
-      </div>
-      <div class="deck-missions">
-        <div class="deck-sub"><span>Today's AI missions</span><span class="hint" id="missionReset">resets at midnight</span></div>
-        <div class="mission-list" id="missionList"></div>
-      </div>
-    </section>
+    <!-- 2 · THE BONE SHEET (slides up over the pinned hero) -->
+    <div class="sheet" id="sheet">
 
-    <!-- STICKY STORY PIPELINE -->
-    <section class="story-pipeline" id="sec-pipeline" data-chapter="Pipeline">
-      <div class="story-sticky">
-        <span class="eyebrow">The recovery loop</span>
-        <h2>From wrong answer<br><span class="grad">to lasting mastery.</span></h2>
-        <p>Three moves, orchestrated by your AI Director. Scroll to follow the loop — or tap any stage to launch it instantly.</p>
-        <button class="btn primary" id="storyStart">▶ Run the loop for me</button>
-        <div class="story-meter" aria-hidden="true"><span></span><span></span><span></span></div>
-      </div>
-      <div class="story-steps">
-        <article class="story-step" data-step="0" data-scroll-float="10">
-          <span class="story-num">01</span>
-          <div class="story-ic">◎</div>
-          <h3>Scan &amp; Mind-Trace</h3>
-          <p>Take a targeted scan. Every miss returns ranked misconceptions with confidence, evidence and a side-by-side trace of where reasoning diverged.</p>
-          <button class="btn ghost small" data-pipe="scan">Launch a scan</button>
-        </article>
-        <article class="story-step" data-step="1" data-scroll-float="10">
-          <span class="story-num">02</span>
-          <div class="story-ic">📝</div>
-          <h3>Smart Notes &amp; Concept Map</h3>
-          <p>Tiered 5-minute / one-page / deep-dive notes for your weakest topic — with an interactive concept map, formula sheet and flip flashcards.</p>
-          <button class="btn ghost small" data-pipe="notes">Generate notes</button>
-        </article>
-        <article class="story-step" data-step="2" data-scroll-float="10">
-          <span class="story-num">03</span>
-          <div class="story-ic">🎮</div>
-          <h3>Focus Gym &amp; Proof Check</h3>
-          <p>Sharpen recall in the Games Arena, run a timed Focus Sprint, then re-scan and verify recovery on the Progress dashboard.</p>
-          <button class="btn ghost small" data-pipe="games">Open the Arena</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- FEATURE BENTO -->
-    <section id="sec-features" data-chapter="Features">
-      <div class="section-head">
-        <span class="eyebrow">Everything inside</span>
-        <h2>A full study OS, <span class="grad">not a quiz app.</span></h2>
-      </div>
-      <div class="feature-grid" id="featureGrid"></div>
-    </section>
-
-    <!-- TELEMETRY + FOCUS -->
-    <section id="sec-telemetry" data-chapter="Telemetry">
-      <div class="two-col">
-        <div class="card telemetry-card">
-          <div class="card-title">📡 Live learning telemetry <span class="hint">updates after every attempt</span></div>
-          <div id="homeMastery" class="mastery-list"></div>
-          <div id="homeInsights" class="insight-list"></div>
+      <!-- OUR STORY + live X-ray probe -->
+      <section class="c-story" id="c-story" data-chapter="Story">
+        <div class="c-story-copy">
+          <span class="c-label" data-reveal>Our story</span>
+          <h2 class="c-headline" data-reveal>Every wrong<br>answer hides<br>a story.</h2>
+          <p class="c-body" data-reveal>Since day one, <strong>EDU-SCAN AI</strong> has done one thing: grades only tell you <em>what</em> was marked wrong, so we trace <em>where</em> reasoning diverged. Every miss returns ranked misconceptions with confidence, evidence and an alternative reading — then an offline AI Director runs the recovery loop: mind-trace replay, notes, games, focus sprints and adaptive drills.</p>
+          <p class="c-body c-body-2" data-reveal>Probabilistic &amp; honest: a diagnosis is always shown as an <strong>inferred possibility</strong>, never a verdict. No server. No tracking. Nothing leaves this device.</p>
+          <div class="c-story-actions" data-reveal>
+            <button type="button" class="cbtn ink" id="storyStart">▶ Let the AI run my session</button>
+            <button type="button" class="c-link" data-goto="test">or open the Test Hub →</button>
+          </div>
         </div>
 
-        <div class="card focus-panel" id="focusPanel">
-          <div class="card-title">⏱ Focus Sprint <span class="hint">deep-work timer with AI pacing</span></div>
-          <div class="focus-wrap">
-            <div class="focus-ring" id="focusRing" style="--p:0%">
-              <div class="focus-ring-in">
-                <b id="focusTime">25:00</b>
-                <small id="focusMode">deep focus</small>
+        <div class="c-story-media" data-reveal>
+          <div class="hero-demo card" id="heroDemoCard">
+            <div class="card-title">◎ Live Cognitive X-Ray <span class="hint">click or type any answer</span></div>
+            <div class="demo-q">
+              <div class="q-label">Live Equation Probe</div>
+              <div class="q-text">If <code>2x + 5 = 15</code>, find <code>x</code>.</div>
+              <div class="ans-row" id="heroAnsRow"></div>
+              <div class="hero-custom">
+                <input type="text" id="heroCustomIn" placeholder="Try any custom answer (e.g. 20, -5, 4)…" autocomplete="off">
+                <button type="button" class="btn ghost small" id="heroCustomBtn">Scan ▸</button>
               </div>
+              <div class="scanbar"><span></span></div>
             </div>
-            <div class="focus-side">
-              <div class="focus-durations" id="focusDurations" role="group" aria-label="Sprint length">
-                <button type="button" class="seg-btn" data-min="15">15 min</button>
-                <button type="button" class="seg-btn active" data-min="25">25 min</button>
-                <button type="button" class="seg-btn" data-min="45">45 min</button>
-              </div>
-              <p class="focus-ai" id="focusAi">Pick a length — your Director suggests the right sprint for today.</p>
-              <div class="focus-actions">
-                <button type="button" class="btn primary small" id="focusToggle">▶ Start sprint</button>
-                <button type="button" class="btn ghost small" id="focusReset">Reset</button>
-              </div>
+            <ul class="mini-diag" id="heroMiniDiag"></ul>
+            <div class="hero-trace" id="heroMiniTrace"></div>
+            <div class="disclaimer-mini">Inferred possibility, not a confirmed explanation.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE RECOVERY LOOP — three moves -->
+      <section class="c-steps" id="c-steps" data-chapter="Recovery loop">
+        <div class="c-sec-head">
+          <span class="c-label">The recovery loop</span>
+          <h2 class="c-sec-title">From wrong answer<br>to <em>lasting mastery.</em></h2>
+          <p class="c-sec-sub">Three moves, orchestrated by your AI Director. Tap any stage to launch it instantly.</p>
+        </div>
+        <div class="c-steps-grid">
+          <article class="c-step card" data-reveal>
+            <span class="cs-num">01</span>
+            <span class="cs-ic">◎</span>
+            <h3>Scan &amp; Mind-Trace</h3>
+            <p>Take a targeted scan. Every miss returns ranked misconceptions with confidence, evidence and a side-by-side trace of where reasoning diverged.</p>
+            <button type="button" class="cbtn ink sm" data-pipe="scan">Launch a scan</button>
+          </article>
+          <article class="c-step card" data-reveal>
+            <span class="cs-num">02</span>
+            <span class="cs-ic">📝</span>
+            <h3>Smart Notes &amp; Concept Map</h3>
+            <p>Tiered 5-minute / one-page / deep-dive notes for your weakest topic — with an interactive concept map, formula sheet and flip flashcards.</p>
+            <button type="button" class="cbtn ink sm" data-pipe="notes">Generate notes</button>
+          </article>
+          <article class="c-step card" data-reveal>
+            <span class="cs-num">03</span>
+            <span class="cs-ic">🎮</span>
+            <h3>Focus Gym &amp; Proof Check</h3>
+            <p>Sharpen recall in the Games Arena, run a timed Focus Sprint, then re-scan and verify recovery on the Progress dashboard.</p>
+            <button type="button" class="cbtn ink sm" data-pipe="games">Open the Arena</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- AI DIRECTOR DESK -->
+      <section class="c-deck-wrap" id="sec-deck-wrap" data-chapter="AI Director">
+        <section class="ai-deck" id="sec-deck" aria-label="AI Command Deck">
+          <div class="deck-main">
+            <div class="deck-kicker"><span class="dot live"></span> AI Director <span class="deck-mode">offline · rules engine</span></div>
+            <h2 id="deckGreet">Welcome back.</h2>
+            <p class="deck-brief" id="deckBrief">Reading your attempt history…</p>
+            <div class="deck-actions">
+              <button class="btn primary" id="deckNext">▶ Start</button>
+              <button class="btn ghost small" id="deckNotes">📝 Smart notes</button>
+              <button class="btn ghost small" id="deckPlan">🗓️ Plan my week</button>
+              <button class="btn ghost small" id="deckAuto">🤖 Let AI run my session</button>
+              <button class="btn ghost small" data-goto="copilot">💬 Talk to AI</button>
             </div>
           </div>
-          <div class="focus-stats" id="focusStats"></div>
+          <div class="deck-side">
+            <div class="deck-ring" id="deckRing" style="--p:0%">
+              <div class="deck-ring-in"><b id="deckRingVal">0%</b><small>daily goal</small></div>
+            </div>
+            <div class="deck-stats">
+              <div class="stat-tile"><span class="s-ic">🔥</span><b id="deckStreak">0</b><small>day streak</small></div>
+              <div class="stat-tile"><span class="s-ic">⚡</span><b id="deckXp">0</b><small>XP today</small></div>
+              <div class="stat-tile"><span class="s-ic">🎯</span><b id="deckAcc">0%</b><small>accuracy</small></div>
+              <div class="stat-tile"><span class="s-ic">⏱️</span><b id="deckFocus">0m</b><small>focused today</small></div>
+            </div>
+          </div>
+          <div class="deck-missions">
+            <div class="deck-sub"><span>Today's AI missions</span><span class="hint" id="missionReset">resets at midnight</span></div>
+            <div class="mission-list" id="missionList"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- SERVICES = everything inside (8 cards rising on scroll) -->
+      <section class="c-services" id="sec-features" data-chapter="Services">
+        <div class="c-sec-head">
+          <span class="c-label">Everything inside</span>
+          <h2 class="c-sec-title">A full study OS,<br><em>not a quiz app.</em></h2>
         </div>
-      </div>
-    </section>
+        <div class="feature-grid" id="featureGrid"></div>
+      </section>
 
-    <!-- GAMES PREVIEW -->
-    <section id="sec-arena" data-chapter="Arena">
-      <div class="section-head">
-        <span class="eyebrow">Brain gym</span>
-        <h2>11 games that train <span class="grad">the brain behind the marks.</span></h2>
-      </div>
-      <div class="card arena-card">
-        <div class="arena-strip" id="homeGameStrip"></div>
-        <div class="row-end"><button class="btn primary small" data-goto="games">Open Games Arena →</button></div>
-      </div>
-    </section>
+      <!-- TELEMETRY + FOCUS SPRINT -->
+      <section class="c-telemetry" id="sec-telemetry" data-chapter="Telemetry">
+        <div class="two-col">
+          <div class="card telemetry-card">
+            <div class="card-title">📡 Live learning telemetry <span class="hint">updates after every attempt</span></div>
+            <div id="homeMastery" class="mastery-list"></div>
+            <div id="homeInsights" class="insight-list"></div>
+          </div>
+          <div class="card focus-panel" id="focusPanel">
+            <div class="card-title">⏱ Focus Sprint <span class="hint">deep-work timer with AI pacing</span></div>
+            <div class="focus-wrap">
+              <div class="focus-ring" id="focusRing" style="--p:0%">
+                <div class="focus-ring-in">
+                  <b id="focusTime">25:00</b>
+                  <small id="focusMode">deep focus</small>
+                </div>
+              </div>
+              <div class="focus-side">
+                <div class="focus-durations" id="focusDurations" role="group" aria-label="Sprint length">
+                  <button type="button" class="seg-btn" data-min="15">15 min</button>
+                  <button type="button" class="seg-btn active" data-min="25">25 min</button>
+                  <button type="button" class="seg-btn" data-min="45">45 min</button>
+                </div>
+                <p class="focus-ai" id="focusAi">Pick a length — your Director suggests the right sprint for today.</p>
+                <div class="focus-actions">
+                  <button type="button" class="btn primary small" id="focusToggle">▶ Start sprint</button>
+                  <button type="button" class="btn ghost small" id="focusReset">Reset</button>
+                </div>
+              </div>
+            </div>
+            <div class="focus-stats" id="focusStats"></div>
+          </div>
+        </div>
+      </section>
 
-    <!-- ACHIEVEMENTS -->
-    <section id="sec-badges" data-chapter="Badges">
-      <div class="card ach-card">
-        <div class="card-title">🏆 Achievements <span class="hint" id="achCount">0 / 16 unlocked</span></div>
-        <div class="ach-grid" id="achGrid"></div>
-      </div>
-    </section>
+      <!-- GAMES PREVIEW -->
+      <section class="c-arena" id="sec-arena" data-chapter="Arena">
+        <div class="c-sec-head">
+          <span class="c-label">Brain gym</span>
+          <h2 class="c-sec-title">11 games that train<br><em>the brain behind the marks.</em></h2>
+        </div>
+        <div class="card arena-card">
+          <div class="arena-strip" id="homeGameStrip"></div>
+          <div class="row-end"><button class="btn primary small" data-goto="games">Open Games Arena →</button></div>
+        </div>
+      </section>
 
-    <!-- CTA BAND -->
-    <section class="cta-band" id="sec-start" data-chapter="Start" data-scroll-float="8">
-      <div>
-        <span class="eyebrow">Ready when you are</span>
-        <h2>Stop grading answers.<br><span class="grad">Start diagnosing thinking.</span></h2>
-      </div>
-      <div class="cta-actions">
-        <button class="btn primary" id="ctaScan">◎ Start a diagnostic scan</button>
-        <button class="btn ghost" data-goto="copilot">🤖 Ask the AI Director</button>
-      </div>
-    </section>
+      <!-- ACHIEVEMENTS -->
+      <section class="c-badges" id="sec-badges" data-chapter="Badges">
+        <div class="card ach-card">
+          <div class="card-title">🏆 Achievements <span class="hint" id="achCount">0 / 16 unlocked</span></div>
+          <div class="ach-grid" id="achGrid"></div>
+        </div>
+      </section>
+
+      <!-- PLANS / DIAGNOSIS RECEIPTS (pinned while three receipts print) -->
+      <section class="c-prices" id="sec-prices" data-chapter="Receipts">
+        <div class="prices-sticky" id="pricesSticky">
+          <div class="prices-head">
+            <h2 class="prices-title">Pick your<br>recovery plan.</h2>
+            <button type="button" class="cbtn ink" id="ctaScan">Start a scan</button>
+          </div>
+          <p class="prices-sub">Every plan is free · offline AI Director · receipts are samples of what one session gives back.</p>
+          <div class="calc-row" id="calcRow"></div>
+        </div>
+      </section>
+
+    </div>
   </section>
 
   <!-- ===================== AI COPILOT ===================== -->
@@ -466,8 +573,30 @@
   <span id="footStatus">Ready · offline engine</span>
 </footer>
 
-<!-- Home scroll-spy chapter rail -->
+<!-- Home scroll-spy chapter rail (kept for compatibility; the menu overlay replaces it visually) -->
 <aside class="chapter-rail" id="chapterRail" aria-label="Home sections"></aside>
+
+<!-- ===================== FULL-SCREEN MENU OVERLAY ===================== -->
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-inner">
+    <nav class="menu-links" aria-label="Home sections">
+      <button type="button" class="menu-link" data-menu-goto="c-story"><i>01</i><span>Story</span></button>
+      <button type="button" class="menu-link" data-menu-goto="sec-features"><i>02</i><span>Services</span></button>
+      <button type="button" class="menu-link" data-menu-goto="sec-prices"><i>03</i><span>Plans</span></button>
+    </nav>
+    <div class="menu-side">
+      <span class="menu-side-label">Inside the app</span>
+      <div class="menu-side-links">
+        <button type="button" data-menu-view="copilot">🤖 AI Copilot</button>
+        <button type="button" data-menu-view="test">◎ Test Hub</button>
+        <button type="button" data-menu-view="games">🎮 Games Arena</button>
+        <button type="button" data-menu-view="notes">📝 Smart Notes</button>
+        <button type="button" data-menu-view="progress">📊 Progress</button>
+      </div>
+      <p class="menu-side-note">EDU-SCAN AI · Cognitive X-Ray · 100% offline · diagnoses are inferred possibilities, not verdicts.</p>
+    </div>
+  </div>
+</div>
 
 <!-- Slide-over AI Copilot Quick Drawer -->
 <div class="drawer-backdrop" id="aiBackdrop" aria-hidden="true"></div>
@@ -608,5 +737,6 @@
 <script src="js/app.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/cinema.js"></script>
 </body>
 </html>

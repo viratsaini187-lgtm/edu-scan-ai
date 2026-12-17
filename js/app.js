@@ -917,7 +917,10 @@ document.addEventListener("DOMContentLoaded", () => {
     { ic:"🏆", t:"Achievements & Streaks", d:"16 unlockable badges, three daily AI missions and a streak that rewards consistency.", act:"achievements" },
     { ic:"🔐", t:"Local Profiles & Backup", d:"Sign in locally, keep private progress per profile and export JSON backups anytime.", act:"account" }
   ];
-  EDU.$("#featureGrid").innerHTML = feats.map(f=>`<div class="feat ${f.cls||""}" ${f.go?`data-goto="${f.go}"`:`data-act="${f.act}"`}><div class="ic">${f.ic}</div><h3>${f.t}</h3><p>${f.d}</p><span class="feat-arrow" aria-hidden="true">→</span></div>`).join("");
+  const featureGrid = EDU.$("#featureGrid");
+  if (featureGrid) {
+    featureGrid.innerHTML = feats.map((f, i) => `<article class="svc ${f.cls||""}" role="button" tabindex="0" ${f.go?`data-goto="${f.go}"`:`data-act="${f.act}"`} aria-label="${f.t}"><div class="svc-in"><span class="svc-n" aria-hidden="true">0${i+1}</span><span class="svc-ic" aria-hidden="true">${f.ic}</span><h3>${f.t}</h3><p>${f.d}</p><span class="svc-arrow" aria-hidden="true">→</span></div></article>`).join("");
+  }
 
   EDU.initHeroDemo();
 

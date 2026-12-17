@@ -58,8 +58,8 @@ Notes:
 
 ## 🎬 60-second judge demo script
 
-1. **Home** → try the **Live Cognitive X-Ray** card: pick `x = 10` for `2x + 5 = 15` and press **Scan** (or type any custom answer).
-2. Below the hero, the **AI Mission Control deck** greets you by name, shows the daily missions, day streak, daily goal ring, XP today and an AI briefing. Click **Open Test Hub** (or the **⚡ Fix my weakest link** CTA).
+1. **Home** → scroll once through the walk-in (street → doors → corridor → chair); at the chair press **⚡ Fix my weakest link** or **Open Test Hub**, or keep scrolling as the bone sheet slides over the hero. In **Our story**, try the **Live Cognitive X-Ray** card: pick `x = 10` for `2x + 5 = 15` and press **Scan** (or type any custom answer). Scroll on to watch the three plan receipts print.
+2. In the **AI Mission Control deck** (just below), it greets you by name and shows the daily missions, day streak, daily goal ring, XP today and an AI briefing. Click **Open Test Hub** (or the **⚡ Fix my weakest link** button in the hero payoff).
 3. Subject `Physics` · Chapter `Laws of Motion` · Difficulty `Medium` · 4 questions → **Start Scan**.
 4. Answer a question **intentionally wrong** (e.g. pick `12 m/s²` for the force question).
 5. Watch the **scan reveal**: ranked possible misconceptions with **confidence %**, the evidence, an **alternative explanation**, a gentle explanation, and **two practice questions** (same level + stepped up).
@@ -131,17 +131,26 @@ A built-in **15 / 25 / 45-minute** focus timer on the Home page with a circular 
 
 The **profile chip** (top-right) opens **Profile & settings**: theme (Dark / Light / System), four accent presets (Violet Nebula, Cyan Pulse, Emerald Flux, Solar Amber), text size (Small / Medium / Large), sign out, backup export/import, shortcuts, command palette and reset-progress.
 
-## 🎨 UI (futuristic pass)
+## 🎨 UI — home v4: the "walk-in" pass
 
-- **Theme system** — light, dark and system modes with a proper dark palette (no light-theme colour leaks in cards, tables, notes, tables or game stages) and four accent gradients that re-tint buttons, focus rings, the radar and the starfield.
-- **Scroll motion** — animated starfield on canvas, parallax aurora orbs and perspective grid, scroll progress bar, **chapter rail** on Home, a **sticky pipeline** section whose steps activate as you scroll, directional reveals, tilting cards, magnetic primary buttons, confetti bursts and animated count-ups. Smooth scrolling is done with `scrollTo`/`scrollIntoView` only — native touch scrolling is never hijacked, and everything collapses gracefully under `prefers-reduced-motion: reduce`.
-- Still pure CSS + vanilla JS: aurora background, glassmorphic sticky top bar, gradient buttons with sheen, scan shimmer, glow-on-hover cards, flip flashcards, print-friendly notes.
+The home page is now a scroll-driven walk-in, while every other view keeps the v3 look:
+
+- **Pinned walk-in hero** — a 4-scene procedural night walk (street → shopfront doors opening → warm corridor → the chair room with the AI Director pointing at a live Cognitive X-Ray screen). Scrolling drives the zoom, cross-fades and door swing via CSS variables; a stage-bar meter tracks progress. At the chair the payoff line, **"Your X-ray is ready."**, arrives with 3 buttons (Fix my weakest link · Open Test Hub · Ask the AI).
+- **Bone sheet** — a paper-toned sheet with rounded top slides up over the pinned hero. It carries "Our story" (with the live X-Ray demo card), the three-move guide, the AI Director deck, services, telemetry, Focus Sprint, game strip, badges and plans — all re-skinned to ink / brass / bone / paper.
+- **Services that rise** — 8 numbered service cards lift into place as they enter the viewport (staggered).
+- **Pinned diagnosis receipts** — the plans section pins on desktop while three calculator-style printers feed out paper receipts (Quick Scan 12 min · Recovery Loop 45 min · Full Mastery 2 h 15 min). Receipts print in sequence with a zig-zag tear edge and a running LCD count-up. They are sample sessions, plans are free.
+- **Full-screen menu** — the burger in the top bar opens a large-type menu (Story · How it works · Plans + every view), closes on Esc/backdrop, and sits below the top bar so the burger stays as the close button. The chapter rail is hidden on Home.
+- **Top bar adapts** — dark glass over the hero, bone glass once the sheet is behind it; the other views are untouched.
+- **Cheap and offline** — all scene art is CSS gradients/shapes (no images, no video), fonts are self-hosted woff2 in `fonts/` with `font-display: swap`, and system fonts are used as fallback. Native touch scrolling is never hijacked. Under `prefers-reduced-motion: reduce` the hero becomes a static opening frame with copy + payoff, pins are dropped and receipts show fully printed.
+- Other views keep the **v3 theme system** — light/dark/system, four accent presets, animated starfield, parallax aurora orbs, reveal motion, tilt, magnetic buttons, confetti, count-ups.
+
+Files: `styles-v4.css` (home-only layer, loaded after `styles-v3.css`), `js/cinema.js` (walk driver, receipt builder/printer, menu, service-card reveal; exposes `EDU.Cinema`), `fonts/fonts.css` + 5 woff2 files. In `js/app.js` the service grid now renders `.svc` cards (same 8 features and actions).
 
 ## 🗺️ Feature map
 
 | Module | What it does |
 |---|---|
-| **Home** | Hero + Live Cognitive X-Ray demo, AI Mission Control deck (greeting, briefing, next action, goal ring, streak/XP/accuracy/focus stats, daily missions), sticky pipeline explainer, feature grid, live learning telemetry + AI insights, Focus Sprint, game quick-launch strip, achievement wall, CTA. |
+| **Home** | Pinned walk-in hero (street → doors → corridor → chair) with payoff line + 3 buttons; bone sheet with "Our story" + Live Cognitive X-Ray demo, three-move guide, AI Mission Control deck (greeting, briefing, next action, goal ring, streak/XP/accuracy/focus stats, daily missions), 8 service cards that rise on scroll, live learning telemetry + AI insights, Focus Sprint, game quick-launch strip, achievement wall, pinned diagnosis-receipt plans, closing CTA. |
 | **AI Copilot** | Autopilot agent that plans your week, launches drills, generates notes, runs focus sprints and explains your top error — via chat or one tap. |
 | **Test Hub** | Subject → Chapter/Topic → Difficulty (Easy/Medium/Hard/**Adaptive**) → question count → quick-scan or exam mode; confidence slider; Socratic hints. |
 | **Diagnosis Engine** | Deterministic offline misconception matcher + LLM-shaped JSON. Each wrong option maps to an error signature. |
@@ -160,6 +169,8 @@ edu-scan-ai/
 ├── index.html          # single-page shell (Home + 5 more views, modals, overlays)
 ├── styles.css          # original design system: indigo #4F46E5 + amber #F59E0B + mint/rose signals
 ├── styles-v3.css       # second layer: themes/accents, topbar, Home deck, focus, games, modals, motion, responsive
+├── styles-v4.css       # home v4 layer (home only): walk-in scenes, bone sheet, service cards, receipts, menu overlay
+├── fonts/              # self-hosted woff2 (Archivo, Instrument Serif, Inter, DM Mono) + fonts.css
 └── js/
     ├── accounts.js     # local profiles, salted-hash passwords, session, dataKey(base) namespacing
     ├── data.js         # misconception library, notes bank, game content
@@ -172,10 +183,11 @@ edu-scan-ai/
     ├── copilot.js      # offline AI Director: state, briefing, insights, next action, chat intents, feed
     ├── app.js          # nav, Test Hub, progress store & dashboard, game grids
     ├── extras.js       # theme, focus sprint, XP/missions/achievements, auth UI, settings, palette, backup, home deck
-    └── motion.js       # starfield, chapter rail, reveals, sticky pipeline, confetti, nav pill, view swaps
+    ├── motion.js       # starfield, chapter rail, reveals, confetti, nav pill, view swaps
+    └── cinema.js       # home v4: walk-in driver, receipt printers, service-card rise, menu overlay (EDU.Cinema)
 ```
 
-Scripts load in this order: `accounts → data → diagnoser → generator → games → focus → games2 → notes → copilot → app → extras → motion`.
+Scripts load in this order: `accounts → data → diagnoser → generator → games → focus → games2 → notes → copilot → app → extras → motion → cinema`.
 
 **Storage keys** (all `localStorage`, all optional — the app works if storage is blocked):
 
@@ -228,10 +240,10 @@ def analyze(payload: dict):
 
 ## ✅ Verified
 
-- Zero external dependencies — pure HTML/CSS/vanilla JS; no fonts, images or scripts are fetched from the network.
+- Zero external dependencies — pure HTML/CSS/vanilla JS; no fonts, images or scripts are fetched from the network (fonts are local woff2 files in `fonts/`).
 - Works offline from `file://` or any static server; `localStorage` persistence; printable notes.
 - Deterministic diagnoses and AI Director so the **live demo never fails** without internet.
-- Automated headless-Chrome smoke run covers: first-run auth overlay, guest sample seeding, profile creation/sign-out/wrong-password/sign-in, per-profile data isolation, namespaced storage keys, home deck XP reflection, all six views, all 11 game launches, scoring + mission/achievement bonuses, focus sprint start/pause/reset, theme + accent switching and persistence, command palette, settings, shortcut sheet, backup export, mobile 390px layout (no horizontal overflow, compact topbar) and reduced-motion behaviour — with zero console errors.
+- Automated headless-Chrome smoke run (**86/86 checks**) covers: first-run auth overlay, guest sample seeding, profile creation/sign-out/wrong-password/sign-in, per-profile data isolation, namespaced storage keys, home deck XP reflection, the v4 home (sticky walk stage pinned full-viewport, scene phases street → door → room → chair, payoff + 3 buttons, burger menu open/Esc close, bone sheet over the hero with story reveals, all 8 service cards rising, pinned receipts printing to 12/45/135 with final LCD totals), all six views, all 11 game launches, scoring + mission/achievement bonuses, focus sprint start/pause/reset, theme + accent switching and persistence, command palette, settings, shortcut sheet, backup export, mobile 390px layout (no horizontal overflow, compact topbar) and reduced-motion behaviour (static scene, no pins, receipts fully printed) — with zero console errors. Screenshots of the walk scenes and every sheet section were also reviewed by hand at 1440×900 and 390×844.
 
 ---
 
